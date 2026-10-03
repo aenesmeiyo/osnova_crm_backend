@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Вход — ОСНОВА</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/css/brand.css" />
+</head>
+<body>
+<div class="center-screen">
+  <div class="login-card">
+    <div class="logo-row">
+      <img src="/assets/img/logo.png" alt="ОСНОВА" />
+      <strong class="display" style="font-size:15px">Основа</strong>
+    </div>
+    <h1 style="font-size:19px;margin:0 0 18px">Вход для персонала и родителей</h1>
+    <form id="login-form">
+      <div id="login-error"></div>
+      <div class="field">
+        <label>Логин</label>
+        <input type="text" id="username" autocomplete="username" autofocus required />
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input type="password" id="password" autocomplete="current-password" required />
+      </div>
+      <button class="btn btn-red btn-block" type="submit" id="login-submit">Войти</button>
+    </form>
+    <p style="margin-top:16px"><a href="/" style="font-size:13px;color:var(--muted)">← Вернуться на главную</a></p>
+  </div>
+</div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/login.js"></script>
+</body>
+</html>
