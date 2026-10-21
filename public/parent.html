@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Личный кабинет родителя — ОСНОВА</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/css/brand.css" />
+<style>
+  .child-card { border: 1px solid var(--line); margin-bottom: 22px; }
+  .child-card-head { background: var(--ink); color: #fff; padding: 14px 18px; }
+  .child-card-head h3 { margin: 0; font-size: 17px; font-family: 'CC Ultimatum', sans-serif; }
+  .child-card-head .sub { font-size: 12.5px; color: rgba(255,255,255,.7); margin-top: 2px; }
+  .child-card-body { padding: 18px; }
+  .kv { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; font-size: 14px; margin-bottom: 18px; }
+  .kv .k { color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="wrap">
+    <a class="brand" href="/parent.html">
+      <img src="/assets/img/logo.png" alt="ОСНОВА" />
+      <span class="display">Основа · Родителям</span>
+    </a>
+    <div class="actions">
+      <span class="who" id="who"></span>
+      <button class="btn btn-outline-light btn-sm" id="notifications-btn">Уведомления</button>
+      <button class="btn btn-outline-light btn-sm" id="change-password-btn">Сменить пароль</button>
+      <button class="btn btn-outline-light btn-sm" id="logout-btn">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="app-root" style="padding-top:28px;padding-bottom:60px">
+  <div class="empty-state">Загрузка…</div>
+</div>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/schedule.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/parent.js"></script>
+</body>
+</html>
