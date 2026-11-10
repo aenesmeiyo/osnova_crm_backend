@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Кабинет администратора — ОСНОВА</title>
+<link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/css/brand.css" />
+<style>
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="wrap">
+    <a class="brand" href="/admin.html">
+      <img src="/assets/img/logo.png" alt="ОСНОВА" />
+      <span class="display">Основа · Администратор</span>
+    </a>
+    <div class="actions">
+      <span class="who" id="who"></span>
+      <button class="btn btn-outline-light btn-sm" id="notifications-btn">Уведомления</button>
+      <button class="btn btn-outline-light btn-sm" id="change-password-btn">Сменить пароль</button>
+      <button class="btn btn-outline-light btn-sm" id="logout-btn">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="app-tabs" id="tabs">
+    <button class="app-tab active" data-tab="summary">Сводка</button>
+    <button class="app-tab" data-tab="applications">Заявки</button>
+    <button class="app-tab" data-tab="schedule">Расписание</button>
+    <button class="app-tab" data-tab="attendance">Посещаемость</button>
+    <button class="app-tab" data-tab="children">Дети и оплата</button>
+    <button class="app-tab" data-tab="pricing">Цены и программы</button>
+    <button class="app-tab" data-tab="org">Филиалы и группы</button>
+    <button class="app-tab" data-tab="staff">Персонал</button>
+    <button class="app-tab" data-tab="audit">Журнал</button>
+  </div>
+
+  <div id="tab-content" style="padding-bottom:60px">
+    <div class="empty-state">Загрузка…</div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/schedule.js"></script>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>
