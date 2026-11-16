@@ -1,0 +1,44 @@
+# Запуск всего проекта одной командой: docker compose up -d
+# Сайт откроется на http://localhost:3000
+#
+# NODE_ENV по умолчанию development, потому что в production сервер ставит
+# cookie с флагом Secure и префиксом __Host-, а по голому http://localhost
+# браузер такую cookie не примет — войти в CRM не получится.
+# Для реального сервера за HTTPS задайте в окружении:
+#   NODE_ENV=production
+#   PUBLIC_ORIGIN=https://ваш-домен
+#   TRUST_PROXY=true
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: osnova
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-osnova_local_password}
+      POSTGRES_DB: osnova
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U osnova -d osnova"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: "3000"
+      DATABASE_URL: postgres://osnova:${POSTGRES_PASSWORD:-osnova_local_password}@db:5432/osnova
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      MIN_APP_VERSION: ${MIN_APP_VERSION:-1}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
